@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunset UI Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- the whole scene fills the screen -->
+     <main class ="scene">
+
+     <!-- the sun and four soft clouds -->
+    <div class = "sun"></div>
+    <div class = "cloud"></div>
+    <div class = "cloud"></div>
+    <div class = "cloud"></div>
+    <div class = "cloud"></div>
+
+    <!-- One test seagull -->
+     <div class = "flock">
+        <div class = "gull" style = "--y:24%; --s:1; --t:34s; --d:-15s"></div>
+     </div>
+
+     <!-- The sea: a light refelction + 5 rolling waves -->
+      <section class = "sea">
+        <div class = "reflection"></div>
+        <div class = "wave"></div>
+        <div class = "wave"></div>
+        <div class = "wave"></div>
+        <div class = "wave"></div>
+        <div class = "wave"></div>
+      </section>
+
+     <!-- A small Label in the corner -->
+      <header class = "label">
+        <h1>Ocean <span>Sunset</span></h1>
+        <p> 5 waves + 1 sun + zero images</p>
+      </header>
+      </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
