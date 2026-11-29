@@ -275,5 +275,230 @@ body{
 
 
 
+.flock {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.birthday-message {
+    position: absolute;
+    z-index: 7;
+    top: 32%;
+    left: 50%;
+    width: min(90%, 600px);
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff0b5;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow:
+        0 0 12px rgba(255, 196, 100, .8),
+        0 0 28px rgba(255, 150, 60, .5);
+}
+
+.birthday-message h2 {
+    font-size: clamp(28px, 5vw, 54px);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.birthday-message p {
+    font-size: clamp(14px, 2vw, 20px);
+    margin-top: 14px;
+    line-height: 1.5;
+}
+
+/* Heart formation preparation */
+
+.gull {
+    top: 0;
+    left: 0;
+    animation: none;
+    transition:
+        left 4s ease-in-out,
+        top 4s ease-in-out;
+}
+
+/* Heart formation movement */
+
+.flock {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.gull {
+    animation: none;
+    transition:
+        left 4s ease-in-out,
+        top 4s ease-in-out;
+}
 
 
+/* 
+   BIRTHDAY MESSAGE - HEART POSITION
+ */
+
+.birthday-message {
+    position: absolute;
+    z-index: 7;
+
+    /* Centre of the heart */
+    top: 38%;
+    left: 50%;
+
+    /* Keep the message within the heart */
+    width: min(64vw, 460px);
+
+    transform: translate(-50%, -50%) scale(.88);
+
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 2.5s ease,
+        transform 2.5s ease,
+        visibility 0s linear 2.5s;
+}
+
+/* Dark transparent halo for contrast */
+.birthday-message::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -30px -20px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(16, 12, 37, .78) 0%,
+        rgba(25, 17, 45, .55) 48%,
+        transparent 80%
+    );
+
+    filter: blur(14px);
+}
+
+/* Golden heading */
+.birthday-message h2 {
+    margin: 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 4vw, 46px);
+    line-height: 1.2;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        180deg,
+        #fffdf0,
+        #ffe6a6 45%,
+        #dca94f 100%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(0 2px 3px rgba(0, 0, 0, .9))
+        drop-shadow(0 0 9px rgba(255, 190, 90, .4));
+}
+.birthday-message.show-message {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, -50%) scale(1);
+
+    transition:
+        opacity 2.5s ease,
+        transform 2.5s ease,
+        visibility 0s;
+}
+
+/* Responsive birthday message */
+.birthday-message {
+  width: min(76vw, 460px);
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.birthday-message h2 {
+  font-size: clamp(17px, 4.2vw, 46px);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .birthday-message {
+    width: 78vw;
+    top: 38%;
+  }
+
+  .birthday-message h2 {
+    font-size: clamp(17px, 5.5vw, 29px);
+    letter-spacing: 0.3px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .birthday-message {
+    width: 80vw;
+  }
+
+  .birthday-message h2 {
+    font-size: 17px;
+  }
+}
+
+/* Fireworks layer */
+.fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Individual firework burst */
+.firework-burst {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+}
+
+/* Golden sparks */
+.firework-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe6a3;
+  box-shadow: 0 0 6px 2px #ffcf70,
+              0 0 13px 3px rgba(255, 180, 70, .7);
+
+  animation: firework-explode 1.5s ease-out forwards;
+}
+
+@keyframes firework-explode {
+  0% {
+    transform: translate(0, 0) scale(.3);
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(.1);
+    opacity: 0;
+  }
+}
