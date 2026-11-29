@@ -3,7 +3,7 @@
 const GLINTS = 48; // streaks of light in the reflection
 const GULLS = 7; // seagulls crossing the sky
 
-const relection = document.querySelector('.relection');
+const relection = document.querySelector('.reflection');
 const flock = document.querySelector('.flock');
 const rand = (a,b) => a + Math.random() * (b - a);
 
@@ -29,7 +29,7 @@ for(let i = 0; i < GLINTS; i++) {
         x: (rand(-1, 1) * (20 + t * 150)).toFixed(0) + 'px',
         len: ((30 + t + 220) * rand(.5, 1.2)).toFixed(0) + 'px',
         th: (1.5 + t * 4).toFixed(1) + 'px',
-        t: rand(1.2, 3.2).toFixed + 's',
+        t: rand(1.2, 3.2).toFixed(2) + 's',
         d: (-rand(0,4)).toFixed(2) + 's',
     });
 }
